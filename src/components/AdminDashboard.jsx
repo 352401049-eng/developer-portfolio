@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, LogOut, Settings, Users, FileText, BarChart3, FolderKanban } from 'lucide-react';
+import { LayoutDashboard, LogOut, Settings, Users, FileText, BarChart3, FolderKanban, User } from 'lucide-react';
 import ProjectManagement from './ProjectManagement';
+import ProfileManagement from './ProfileManagement';
 
 function AdminDashboard() {
   const navigate = useNavigate();
-  const [activeView, setActiveView] = useState('dashboard'); // 'dashboard' or 'projects'
+  const [activeView, setActiveView] = useState('dashboard'); // 'dashboard' or 'projects' or 'profile'
 
   const handleLogout = () => {
     localStorage.removeItem('isAuthenticated');
@@ -52,6 +53,17 @@ function AdminDashboard() {
                 >
                   <LayoutDashboard className="w-5 h-5 mr-3" />
                   仪表板
+                </button>
+                <button
+                  onClick={() => setActiveView('profile')}
+                  className={`w-full flex items-center px-4 py-3 rounded-lg text-left transition-colors ${
+                    activeView === 'profile'
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'text-gray-700 hover:bg-gray-50'
+                  }`}
+                >
+                  <User className="w-5 h-5 mr-3" />
+                  个人信息
                 </button>
                 <button
                   onClick={() => setActiveView('projects')}
@@ -104,16 +116,16 @@ function AdminDashboard() {
 
                   {/* 功能卡片网格 */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+                    <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow duration-200 cursor-pointer" onClick={() => setActiveView('profile')}>
                       <div className="flex items-center">
                         <div className="flex-shrink-0">
                           <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                            <Users className="w-6 h-6 text-blue-600" />
+                            <User className="w-6 h-6 text-blue-600" />
                           </div>
                         </div>
                         <div className="ml-4">
-                          <p className="text-sm font-medium text-gray-500">用户管理</p>
-                          <p className="text-2xl font-semibold text-gray-900">128</p>
+                          <p className="text-sm font-medium text-gray-500">个人信息</p>
+                          <p className="text-2xl font-semibold text-gray-900">点击管理</p>
                         </div>
                       </div>
                     </div>
@@ -175,6 +187,8 @@ function AdminDashboard() {
                     </div>
                   </div>
                 </>
+              ) : activeView === 'profile' ? (
+                <ProfileManagement />
               ) : (
                 <ProjectManagement />
               )}
